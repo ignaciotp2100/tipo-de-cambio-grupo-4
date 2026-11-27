@@ -4,12 +4,14 @@ Ciencia de Datos para Economía · Escuela de Ingeniería Comercial, UDP
 **Integrantes:** Carla Arias · Ignacio Toledo · Tahiris Carrillo
 **Repositorio:** https://github.com/ignaciotp2100/tipo-de-cambio-grupo-4
 
+
 ## 1. Descripción
 
 * **Variable objetivo:** tipo de cambio observado (CLP por USD), Banco Central de Chile (`F073.TCO.PRE.Z.D`).
 * **Pregunta de proyección:** ¿en qué medida incorporar variables económicas nacionales e internacionales mejora la
 proyección del tipo de cambio frente a un modelo basado solo en su historia? (muestras de 6, 12 y 24 meses).
 * **Estado (Hito 2):** extracción desde APIs, base de datos relacional poblada y consultas SQL.
+
 
 ## 2. Requisitos
 
@@ -40,6 +42,7 @@ Instalar las dependencias necesarias
 ```bash
 python -m pip install -r requirements.txt
 ```
+
 
 ## 3. Credenciales
 
@@ -94,6 +97,42 @@ python src/ejecutar_consultas.py
 
 **La fecha de corte corresponde al día de ejecución de la carga, salvo que se indique lo contrario mediante --hasta. La base de datos se genera localmente y no se incluye en el repositorio**
 
+### 5) Generar los resultados de los modelos de pronóstico
+
+Ejecutar el script de modelos para generar las métricas y los pronósticos
+fuera de muestra:
+
+```bash
+python src/modelos_pronostico.py
+```
+
+Los resultados se guardan en la carpeta `reports/`:
+
+- `metricas_pronostico.csv`: métricas de evaluación de los modelos.
+- `pronosticos_fuera_muestra.csv`: valores observados y pronosticados
+  para las ventanas de evaluación de 6, 12 y 24 meses.
+
+### 6) Generar el dashboard en Python
+
+Una vez cargada la base de datos y generados los resultados de los modelos,
+ejecutar:
+
+```bash
+python src/dashboard.py
+```
+
+El dashboard utiliza los datos de la base SQLite y los resultados
+de evaluación de los modelos.
+
+La imagen se genera automáticamente en:
+
+```text
+figures/dashboard_hito3.png
+```
+
+No es necesario crear ni modificar manualmente la imagen.
+Para actualizarla, basta con volver a ejecutar el script.
+
 
 ## 5. Estructura del proyecto
 * src/config.py: catálogo de 14 series y sus razones económicas.
@@ -107,11 +146,19 @@ python src/ejecutar_consultas.py
 * sql/01_esquema.sql: definición de las tablas temas, series yobservaciones.
 * sql/03_consultas_hito2.sql: consultas con JOIN, GROUP BY y funciones de
   ventana con PARTITION BY.
+* src/modelos_pronostico.py: estimación y evaluación de los modelos de pronóstico.
+* src/dashboard.py: generación del dashboard en Python a partir de SQLite y
+  los resultados de pronóstico.
+* reports/metricas_pronostico.csv: métricas de evaluación de los modelos.
+* reports/pronosticos_fuera_muestra.csv: resultados de pronósticos fuera de muestra.
+-*figures/dashboard_hito3.png: dashboard generado automáticamente.
   
+
 ## 6. Base de datos
 
 Tres tablas relacionadas (`sql/01_esquema.sql`): `temas` (clave `id_tema`), `series` (clave `id_serie` = código en la API,
 con `id_tema` foráneo) y `observaciones` (clave compuesta `id_serie, fecha`, con `id_serie` foráneo).
+
 
 ## 7. Catálogo de series (14)
 
@@ -125,6 +172,7 @@ con `id_tema` foráneo) y `observaciones` (clave compuesta `id_serie, fecha`, co
 
 La razón económica y el signo esperado de cada serie están en `src/config.py` (diccionario `RAZON`).
 El tema *Mercado laboral* queda sin series a propósito: no hay un canal directo hacia el tipo de cambio.
+
 
 ## 8. Decisiones y limitaciones
 
