@@ -10,7 +10,7 @@ Ciencia de Datos para Economía · Escuela de Ingeniería Comercial, UDP
 * **Variable objetivo:** tipo de cambio observado (CLP por USD), Banco Central de Chile (`F073.TCO.PRE.Z.D`).
 * **Pregunta de proyección:** ¿en qué medida incorporar variables económicas nacionales e internacionales mejora la
 proyección del tipo de cambio frente a un modelo basado solo en su historia? (muestras de 6, 12 y 24 meses).
-* **Estado (Hito 3):** extracción desde APIs, base de datos relacional poblada y consultas SQL.
+* **Estado (Hito 3):** extracción de datos desde APIs, base de datos relacional poblada, consultas SQL, estimación y evaluación de modelos de pronóstico y desarrollo de un dashboard reproducible en Python.
 
 
 ## 2. Requisitos
