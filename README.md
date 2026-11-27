@@ -10,7 +10,7 @@ Ciencia de Datos para Economía · Escuela de Ingeniería Comercial, UDP
 * **Variable objetivo:** tipo de cambio observado (CLP por USD), Banco Central de Chile (`F073.TCO.PRE.Z.D`).
 * **Pregunta de proyección:** ¿en qué medida incorporar variables económicas nacionales e internacionales mejora la
 proyección del tipo de cambio frente a un modelo basado solo en su historia? (muestras de 6, 12 y 24 meses).
-* **Estado (Hito 2):** extracción desde APIs, base de datos relacional poblada y consultas SQL.
+* **Estado (Hito 3):** extracción desde APIs, base de datos relacional poblada y consultas SQL.
 
 
 ## 2. Requisitos
@@ -143,7 +143,7 @@ Para actualizarla, basta con volver a ejecutar el script.
 * src/verificar_base.py: revisión de la integridad de la base de datos.
 * src/ejecutar_consultas.py: ejecución de las consultas SQL del Hito 2.
 * src/analisis_coyuntura.py: análisis, gráficos e informe opcionales.
-* sql/01_esquema.sql: definición de las tablas temas, series yobservaciones.
+* sql/01_esquema.sql: definición de las tablas temas, series y observaciones.
 * sql/03_consultas_hito2.sql: consultas con JOIN, GROUP BY y funciones de
   ventana con PARTITION BY.
 * src/modelos_pronostico.py: estimación y evaluación de los modelos de pronóstico.
@@ -151,7 +151,7 @@ Para actualizarla, basta con volver a ejecutar el script.
   los resultados de pronóstico.
 * reports/metricas_pronostico.csv: métricas de evaluación de los modelos.
 * reports/pronosticos_fuera_muestra.csv: resultados de pronósticos fuera de muestra.
--*figures/dashboard_hito3.png: dashboard generado automáticamente.
+*figures/dashboard_hito3.png: dashboard generado automáticamente.
   
 
 ## 6. Base de datos
